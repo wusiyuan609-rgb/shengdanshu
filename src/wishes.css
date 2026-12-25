@@ -1,0 +1,42 @@
+.wish-features { width: min(680px, calc(100% - 32px)); text-align: center; margin: 0 auto 18px; }
+.wish-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+.wish-action, .quiet-action, .delete-wish { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 24px; }
+.wish-action { padding: 11px 20px; color: #ffe3a7; border: 1px solid #d7aa60a0; background: linear-gradient(135deg, #59472e80, #1b3445); box-shadow: 0 0 18px #f3bd5530; font-weight: 700; transition: transform .2s, box-shadow .2s; }
+.wish-action:hover { transform: translateY(-3px); box-shadow: 0 0 24px #f3bd5560; }
+.quiet-action, .delete-wish { padding: 9px 14px; color: #c4d2df; border: 1px solid #a9c3dc38; background: #ffffff08; font-size: 13px; }
+.storage-note { color: #98aec0; font-size: 12px; margin: 9px 0 0; line-height: 1.6; }
+.constellation { position: relative; height: 145px; margin-top: 16px; border: 1px solid #a9c3dc28; border-radius: 20px; background: radial-gradient(ellipse at 50% 100%, #25435c, #0a1b30 70%); overflow: hidden; }
+.constellation-label { position: absolute; left: 12px; bottom: 7px; color: #91a9ba; font-size: 10px; letter-spacing: .12em; pointer-events: none; }
+.wish-star { position: absolute; transform: translate(-50%, -50%); width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #ffda89; filter: drop-shadow(0 0 6px #ffb94da0); }
+.wish-star:hover, .wish-star:focus-visible { color: #fff2c8; filter: drop-shadow(0 0 10px #ffcc68); }
+.wish-form-modal { background: radial-gradient(ellipse at 90% 0%, #354462, transparent 50%), linear-gradient(145deg, #17344a, #102332 70%); }
+.publish-options { margin: 15px 0 0; border: 1px solid #a9c3dc38; border-radius: 10px; padding: 8px 12px 12px; }
+.publish-options legend { color: #c7d6e1; font-size: 13px; }
+.publish-options label { display: flex; align-items: center; gap: 8px; margin-top: 7px; font-size: 13px; font-weight: 400; }
+.publish-options input { width: auto; margin: 0; accent-color: #e7b565; }
+.form-error { color: #ffb9ad; font-size: 13px; line-height: 1.5; }
+.wish-list { list-style: none; padding: 0; max-height: 42vh; overflow: auto; }
+.wish-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #a9c3dc28; }
+.list-wish { display: flex; align-items: center; gap: 8px; min-width: 0; text-align: left; color: #f6e5c7; background: none; border: 0; padding: 4px; }
+.list-wish svg, .modal h2 svg { flex-shrink: 0; color: #f7ca75; }
+.list-wish span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.delete-wish { flex-shrink: 0; padding: 6px 10px; }
+.empty-wishes { color: #afc2d0; }
+.wish-notice { position: fixed; z-index: 5; bottom: 22px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); padding: 11px 18px; border: 1px solid #d7aa6070; border-radius: 22px; background: #17344a; color: #ffe0a0; box-shadow: 0 8px 30px #0006; }
+.wish-flight { position: fixed; z-index: 4; top: 50%; left: 50%; pointer-events: none; color: #ffe2a0; filter: drop-shadow(0 0 12px #ffd06c); animation: wish-flight 1.5s ease-in-out both; }
+.wish-flight i { position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; border-radius: 50%; background: #ffe8a6; animation: wish-spark .8s ease-out both; }
+@keyframes wish-spark {
+  from { transform: rotate(var(--angle)) translateX(4px); opacity: 1; }
+  to { transform: rotate(var(--angle)) translateX(65px); opacity: 0; }
+}
+@keyframes wish-flight {
+  0% { transform: translate(-50%, -50%) scale(.7); opacity: 0; }
+  18% { opacity: 1; }
+  75% { opacity: 1; }
+  100% { transform: translate(calc(-35vw - 50%), calc(-38vh - 50%)) scale(.35); opacity: 0; }
+}
+@media (max-width: 640px) {
+  .wish-features { margin-bottom: 12px; }
+  .wish-action { padding: 10px 15px; font-size: 14px; }
+  .quiet-action { padding: 9px 11px; }
+}
